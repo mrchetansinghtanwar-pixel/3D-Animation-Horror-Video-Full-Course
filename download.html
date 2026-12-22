@@ -21,7 +21,7 @@ a.btn:active{background:#991b1b}
 <body>
 <div class="box">
 <h1>Payment ho gaya!</h1>
-<p>Dhanyavaad — tumhari 2 file aur Zoya video taiyaar hain. Neeche se teeno download kar lo.</p>
+<p>Dhanyavaad — tumhari 2 file aur tutorial video taiyaar hain. Neeche se teeno download kar lo.</p>
 <div class="item">
 <div class="fname">Course-Guide.pdf</div>
 <div class="fmeta">Course PDF guide</div>
@@ -37,10 +37,16 @@ a.btn:active{background:#991b1b}
 <div class="fmeta">Poori video &middot; 1:36 &middot; vertical 9:16</div>
 <a class="btn" href="#" data-b64="zoya.b64" download="Zoya-Horror-Video.mp4">Download</a>
 </div>
+<div class="item">
+<div class="fname">Tutorial video (MP4)</div>
+<div class="fmeta">Poora tutorial &middot; 9 minute</div>
+<a class="btn" href="#" data-b64="tutorial1.b64,tutorial2.b64" download="Tutorial-Video.mp4">Download</a>
+</div>
+<p style="margin-top:18px"><a href="https://youtube.com/@chetansmarttechnology" target="_blank" rel="noopener" style="color:#e8b64c;font-weight:700">YouTube channel</a> &nbsp;|&nbsp; <a href="https://www.instagram.com/chetansmarttechnologies" target="_blank" rel="noopener" style="color:#e8b64c;font-weight:700">Instagram</a></p>
 <p class="note">Teeno cheezein apne phone ya computer me save kar lo, aur is page ko bookmark kar lo.</p>
 </div>
 <script>
-document.querySelectorAll('[data-b64]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.textContent='Ruko...';fetch(a.dataset.b64).then(r=>r.text()).then(t=>{var i=t.indexOf('\n');var mime=t.slice(0,i);var bin=atob(t.slice(i+1));var arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);var url=URL.createObjectURL(new Blob([arr],{type:mime}));var l=document.createElement('a');l.href=url;l.download=a.download;l.click();a.textContent='Download';});});});
+document.querySelectorAll('[data-b64]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.textContent='Ruko...';Promise.all(a.dataset.b64.split(',').map(u=>fetch(u).then(r=>r.text()))).then(parts=>parts.join('')).then(t=>{var i=t.indexOf('\n');var mime=t.slice(0,i);var bin=atob(t.slice(i+1));var arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);var url=URL.createObjectURL(new Blob([arr],{type:mime}));var l=document.createElement('a');l.href=url;l.download=a.download;l.click();a.textContent='Download';});});});
 </script>
 </body>
 </html>
