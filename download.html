@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download — 3D Animation Horror Video Full Course</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0a0505;color:#f5ead9;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.box{max-width:520px;width:100%;background:#160b0b;border:1px solid #5a1a1a;border-radius:16px;padding:28px 22px;text-align:center}
+h1{color:#e8b64c;font-size:24px;margin-bottom:8px}
+p{color:#cbbfa8;margin-bottom:22px;line-height:1.5}
+.item{background:#211010;border:1px solid #4a2020;border-radius:12px;padding:16px;margin-bottom:14px;text-align:left}
+.fname{font-weight:700;font-size:16px;margin-bottom:4px}
+.fmeta{color:#a89880;font-size:13px;margin-bottom:12px}
+a.btn{display:inline-block;background:#b91c1c;color:#fff;font-weight:700;text-decoration:none;padding:11px 22px;border-radius:8px}
+a.btn:active{background:#991b1b}
+.note{font-size:13px;color:#8a7a66;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Payment ho gaya!</h1>
+<p>Dhanyavaad — tumhari 2 file aur Zoya video taiyaar hain. Neeche se teeno download kar lo.</p>
+<div class="item">
+<div class="fname">Course-Guide.pdf</div>
+<div class="fmeta">Course PDF guide</div>
+<a class="btn" href="#" data-b64="course-guide.b64" download="Course-Guide.pdf">Download</a>
+</div>
+<div class="item">
+<div class="fname">KhaufnamaStudio.zip</div>
+<div class="fmeta">Skill file ZIP</div>
+<a class="btn" href="#" data-b64="skill.b64" download="KhaufnamaStudio.zip">Download</a>
+</div>
+<div class="item">
+<div class="fname">Zoya video (MP4)</div>
+<div class="fmeta">Poori video &middot; 1:36 &middot; vertical 9:16</div>
+<a class="btn" href="#" data-b64="zoya.b64" download="Zoya-Horror-Video.mp4">Download</a>
+</div>
+<p class="note">Teeno cheezein apne phone ya computer me save kar lo, aur is page ko bookmark kar lo.</p>
+</div>
+<script>
+document.querySelectorAll('[data-b64]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.textContent='Ruko...';fetch(a.dataset.b64).then(r=>r.text()).then(t=>{var i=t.indexOf('\n');var mime=t.slice(0,i);var bin=atob(t.slice(i+1));var arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);var url=URL.createObjectURL(new Blob([arr],{type:mime}));var l=document.createElement('a');l.href=url;l.download=a.download;l.click();a.textContent='Download';});});});
+</script>
+</body>
+</html>
