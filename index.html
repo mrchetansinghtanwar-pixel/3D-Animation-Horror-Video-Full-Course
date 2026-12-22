@@ -853,9 +853,9 @@
   document.getElementById("payuBtn").addEventListener("click", markPaymentStarted);
   var tb=document.getElementById("testBtn"); if(tb) tb.addEventListener("click", markPaymentStarted);
   document.getElementById("paidBtn").addEventListener("click", function(){
-    closePayment(); openSuccess();
+    window.location.href="download.html";
   });
-  document.getElementById("paidHintBtn").addEventListener("click", openSuccess);
+  document.getElementById("paidHintBtn").addEventListener("click", function(){window.location.href="download.html";});
   if(paymentStartedRecently()) showPaidUnlock();
 
   /* PayU se wapas aane ke signal pehchano */
