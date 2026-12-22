@@ -603,24 +603,24 @@
     <div class="dl-list">
       <div class="dl-item">
         <span class="file-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-        <div><div class="fname">KathaHorror-Full-Course.zip</div><div class="fmeta">Course ZIP &middot; 1.1 MB &middot; tutorial, templates, prompts, examples</div></div>
-        <a class="btn btn-white dl-btn" href="https://muse.ai/s/3d-animation-horror-video-e1dcc615-mi756jxmaxl1xo/wngDGJw-gFTfOFEnV7TfoW546axIYLhVl7sWd21m2k4/?payment=success" download="KathaHorror-Full-Course.zip">
+        <div><div class="fname">Course-Guide.pdf</div><div class="fmeta">Course PDF guide</div></div>
+        <a class="btn btn-white dl-btn" href="#" data-b64="course-guide.b64" download="Course-Guide.pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
           Download
         </a>
       </div>
       <div class="dl-item">
         <span class="file-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span>
-        <div><div class="fname">KathaHorrorStudio.zip</div><div class="fmeta">Skill file &middot; 14 KB &middot; Claude / ChatGPT ke liye ready</div></div>
-        <a class="btn btn-white dl-btn" href="https://muse.ai/s/3d-animation-horror-video-e1dcc615-mi756jxmaxl1xo/wngDGJw-gFTfOFEnV7TfoW546axIYLhVl7sWd21m2k4/?payment=success" download="KathaHorrorStudio.zip">
+        <div><div class="fname">KhaufnamaStudio.zip</div><div class="fmeta">Skill file ZIP</div></div>
+        <a class="btn btn-white dl-btn" href="#" data-b64="skill.b64" download="KhaufnamaStudio.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
           Download
         </a>
       </div>
       <div class="dl-item">
         <span class="file-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></span>
-        <div><div class="fname">Zoya video (MP4)</div><div class="fmeta">Poori video &middot; 9.8 MB &middot; 1:36 &middot; vertical 9:16</div></div>
-        <a class="btn btn-white dl-btn" href="https://muse.ai/s/3d-animation-horror-video-e1dcc615-mi756jxmaxl1xo/wngDGJw-gFTfOFEnV7TfoW546axIYLhVl7sWd21m2k4/?payment=success" download="Zoya-Horror-Video.mp4">
+        <div><div class="fname">Zoya video (MP4)</div><div class="fmeta">Poori video &middot; 3.5 MB &middot; 1:36 &middot; vertical 9:16</div></div>
+        <a class="btn btn-white dl-btn" href="#" data-b64="zoya.b64" download="Zoya-Horror-Video.mp4">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
           Download
         </a>
@@ -972,5 +972,7 @@
   renderCart();
 })();
 </script>
-</body>
+<script>
+document.querySelectorAll('[data-b64]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.textContent='Ruko...';fetch(a.dataset.b64).then(r=>r.text()).then(t=>{var i=t.indexOf('\n');var mime=t.slice(0,i);var bin=atob(t.slice(i+1));var arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);var url=URL.createObjectURL(new Blob([arr],{type:mime}));var l=document.createElement('a');l.href=url;l.download=a.download;l.click();a.textContent='Download';});});});
+</script></body>
 </html>
