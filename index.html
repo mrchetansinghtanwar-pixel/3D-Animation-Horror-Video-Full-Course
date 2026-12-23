@@ -398,9 +398,6 @@
             Add to cart
           </button>
         </div>
-        <p class="paid-hint" id="paidHint" hidden>Payment kar diya hai?
-          <button type="button" id="paidHintBtn">Download page kholo</button>
-        </p>
 
         <div class="get-card">
           <span class="micro">Tumhe kya milega</span>
@@ -842,7 +839,7 @@
   var pb=document.getElementById("paidBtn"); if(pb) pb.addEventListener("click", function(){
     window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");
   });
-  document.getElementById("paidHintBtn").addEventListener("click", function(){window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");});
+  var phb=document.getElementById("paidHintBtn"); if(phb) phb.addEventListener("click", function(){window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");});
   if(paymentStartedRecently()) showPaidUnlock();
 
   /* PayU se wapas aane ke signal pehchano */
@@ -901,7 +898,7 @@
 
     document.getElementById("payuAmount").textContent = money(total);
     document.getElementById("payAmountNote").textContent =
-      "PayU se pay karo \u2014 payment hote hi download page khulega.";
+      "PayU se pay karo \u2014 payment ke baad WhatsApp par file milegi.";
 
     payWrap.classList.add("show");
     document.body.style.overflow = "hidden";
