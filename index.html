@@ -428,7 +428,7 @@
             <span class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
           </div>
           <div class="get-foot">
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 20h16"/></svg>Payment ke baad download page par milenge</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5"/><path d="M4 20h16"/></svg>Payment ke baad WhatsApp par milenge</span>
           </div>
         </div>
       </div>
@@ -474,7 +474,7 @@
         <div class="qa">
           <button type="button"><span class="qmark">Q</span> Payment ke baad files kaise milengi?
             <span class="chev">&#9662;</span></button>
-          <div class="answer"><b>A</b>&nbsp; PayU se payment karte hi download page khul jayega &mdash; wahan se Course PDF, Skill ZIP aur tutorial video, teeno download kar sakte ho. Agar payment ke baad download page na khule, to website par wapas aakar <b>&ldquo;Payment ho gaya &mdash; file lene ke liye yahan dabao&rdquo;</b> wala button dabao, download wahi se mil jayega.</div>
+          <div class="answer"><b>A</b>&nbsp; Payment ke baad WhatsApp par message karke payment ka screenshot bhejo &mdash; Course PDF, Skill ZIP aur tutorial video, teeno file wahi mil jayegi. Call mat karo, sirf WhatsApp par message karo.</div>
         </div>
 
         <form class="ask-box" id="askForm">
@@ -548,7 +548,7 @@
   <div class="drawer-foot" id="cartFoot">
     <div class="total-row"><span>Total</span><span id="cartTotal">&#8377;0</span></div>
     <button class="btn btn-white" id="checkoutBtn">Checkout karo</button>
-    <p class="pay-note">Payment PayU se hoga &mdash; payment hote hi download page khul jayega.</p>
+    <p class="pay-note">Payment PayU se hoga &mdash; payment ke baad WhatsApp par screenshot bhejo, file wahi milegi.</p>
   </div>
 </aside>
 
@@ -565,17 +565,17 @@
     </div>
 
     <p class="pay-amount" id="payAmount">&#8377;600</p>
-    <p class="pay-amount-note" id="payAmountNote">PayU se pay karo &mdash; payment ke baad download page khulega.</p>
+    <p class="pay-amount-note" id="payAmountNote">PayU se pay karo &mdash; payment ke baad WhatsApp par file milegi.</p>
 
     <div class="payu-block" id="payuBlock">
       <a class="btn btn-payu" id="payuBtn" href="https://u.payu.in/PAYUMN/QJCAMEWhB7LT" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/></svg>
         PayU se pay karo &mdash; <span id="payuAmount">&#8377;600</span>
       </a>
-      <p class="payu-note" id="payuNote">UPI, card, net banking &mdash; jo chaaho. PayU ka page <b>naye tab</b> me khulega. Payment hote hi download page khul jayega, jahan <b>Course PDF + Skill ZIP + tutorial video</b> milenge. Agar download page na khule, to is tab par wapas aana &mdash; neeche download kholne ka button mil jayega.</p>
+      <p class="payu-note" id="payuNote">UPI, card, net banking &mdash; jo chaaho. PayU ka page <b>naye tab</b> me khulega. Payment ke baad WhatsApp par screenshot bhejo, <b>Course PDF + Skill ZIP + tutorial video</b> wahi milenge.</p>
 
       <div class="paid-block" id="paidBlock" hidden>
-        <p>PayU wala tab khul gaya hai. Wahan payment pura karo.<br>Payment ho jaye aur download page na khule, to ye button dabao:</p>
+        <p>PayU wala tab khul gaya hai. Wahan payment pura karo.<br>Payment ho jaye to file lene ke liye ye button dabao:</p>
         <button class="btn btn-paid" type="button" id="paidBtn">Payment ho gaya &mdash; file lene ke liye yahan dabao</button>
       </div>
     </div>
@@ -853,9 +853,9 @@
   document.getElementById("payuBtn").addEventListener("click", markPaymentStarted);
   var tb=document.getElementById("testBtn"); if(tb) tb.addEventListener("click", markPaymentStarted);
   document.getElementById("paidBtn").addEventListener("click", function(){
-    window.location.href="download.html";
+    window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");
   });
-  document.getElementById("paidHintBtn").addEventListener("click", function(){window.location.href="download.html";});
+  document.getElementById("paidHintBtn").addEventListener("click", function(){window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");});
   if(paymentStartedRecently()) showPaidUnlock();
 
   /* PayU se wapas aane ke signal pehchano */
