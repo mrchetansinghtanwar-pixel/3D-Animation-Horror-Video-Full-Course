@@ -573,11 +573,6 @@
         PayU se pay karo &mdash; <span id="payuAmount">&#8377;600</span>
       </a>
       <p class="payu-note" id="payuNote">UPI, card, net banking &mdash; jo chaaho. PayU ka page <b>naye tab</b> me khulega. Payment ke baad WhatsApp par screenshot bhejo, <b>Course PDF + Skill ZIP + tutorial video</b> wahi milenge.</p>
-
-      <div class="paid-block" id="paidBlock" hidden>
-        <p>PayU wala tab khul gaya hai. Wahan payment pura karo.<br>Payment ho jaye to file lene ke liye ye button dabao:</p>
-        <button class="btn btn-paid" type="button" id="paidBtn">Payment ho gaya &mdash; file lene ke liye yahan dabao</button>
-      </div>
     </div>
 
   </div>
@@ -852,7 +847,7 @@
   }
   document.getElementById("payuBtn").addEventListener("click", markPaymentStarted);
   var tb=document.getElementById("testBtn"); if(tb) tb.addEventListener("click", markPaymentStarted);
-  document.getElementById("paidBtn").addEventListener("click", function(){
+  var pb=document.getElementById("paidBtn"); if(pb) pb.addEventListener("click", function(){
     window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");
   });
   document.getElementById("paidHintBtn").addEventListener("click", function(){window.open("https://wa.me/917470677883?text=Payment%20ho%20gaya%2C%20course%20file%20bhej%20do","_blank");});
