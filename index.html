@@ -927,7 +927,7 @@
       active ? PAYU_OFFER_LINK : PAYU_NORMAL_LINK;
     document.getElementById("payAmount").textContent = money(PRODUCTS.course.price);
     document.getElementById("payuAmount").textContent = money(PRODUCTS.course.price);
-    offerTimer.style.display = active ? "" : "none";
+    if(offerTimer) offerTimer.style.display = active ? "" : "none";
     renderCart();
     wasOfferActive = active;
   }
@@ -942,7 +942,7 @@
     var h = Math.floor(totalSec / 3600),
         m = Math.floor((totalSec % 3600) / 60),
         s = totalSec % 60;
-    countdownTime.textContent = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
+    if(countdownTime) countdownTime.textContent = pad2(h) + ":" + pad2(m) + ":" + pad2(s);
   }
   applyPricing();
   tickCountdown();
