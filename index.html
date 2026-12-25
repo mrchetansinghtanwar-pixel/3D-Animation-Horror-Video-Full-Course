@@ -326,6 +326,11 @@
   .price-card ul{list-style:none;padding:0;margin:24px 0;text-align:left;display:grid;gap:12px}
   .price-card li::before{content:"✓ ";color:var(--accent);font-weight:900}
   .price-card .btn{width:100%;padding:16px;font-size:16px}
+
+  .spotlight{position:relative;overflow:hidden}
+  .spotlight::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(232,163,61,.22),transparent 65%)}
+  .spotlight:hover::before{opacity:1}
 </style>
 </head>
 <body>
@@ -498,7 +503,7 @@
 <section class="pricing" id="pricing">
   <h2>Simple Pricing</h2>
   <p class="sub">Ek hi course, ek hi price — koi monthly charge nahi.</p>
-  <div class="price-card">
+  <div class="price-card spotlight">
     <div class="pop">★ Popular</div>
     <div class="plan">FULL COURSE</div>
     <div class="amount">₹600 <s>₹800</s></div>
@@ -998,5 +1003,15 @@
 document.querySelectorAll('[data-b64]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();a.textContent='Ruko...';fetch(a.dataset.b64).then(r=>r.text()).then(t=>{var i=t.indexOf('\n');var mime=t.slice(0,i);var bin=atob(t.slice(i+1));var arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);var url=URL.createObjectURL(new Blob([arr],{type:mime}));var l=document.createElement('a');l.href=url;l.download=a.download;l.click();a.textContent='Download';});});});
 </script><script>
 Promise.all(['sample1.b64','sample2.b64'].map(u=>fetch(u).then(r=>r.text()))).then(parts=>{var bin=atob(parts.join(''));var arr=new Uint8Array(bin.length);for(var j=0;j<bin.length;j++)arr[j]=bin.charCodeAt(j);document.getElementById('sampleVideo').src=URL.createObjectURL(new Blob([arr],{type:'video/mp4'}));});
-</script></body>
+</script>
+<script>
+document.querySelectorAll('.spotlight').forEach(function(el){
+  el.addEventListener('pointermove',function(e){
+    var r=el.getBoundingClientRect();
+    el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    el.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+</script>
+</body>
 </html>
